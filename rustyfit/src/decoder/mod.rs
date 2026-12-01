@@ -429,6 +429,7 @@ impl Decoder {
             if num == Field::TIMESTAMP
                 && base_type == FitBaseType::UINT32
                 && let Value::Uint32(v) = value
+                && v != u32::MAX
             {
                 self.timestamp = v;
             }
@@ -1055,6 +1056,35 @@ mod tests {
             Decoder::new().decode(&*buf),
             Ok(Some(FIT { .. })),
             "checksum should cover file header + data even though file header's crc value is zero"
+        );
+    }
+
+    #[test]
+    fn test_invalid_timestamp_preserves_compressed_time_reference() {
+        let data = [
+            14, 32, 52, 8, 30, 0, 0, 0, b'.', b'F', b'I', b'T', 0x3a, 0xef, // file header
+            0x40, 0, 0, 20, 0, 1, 253, 4, 0x86, // local 0: record with timestamp
+            0, 0x7e, 0x32, 0x24, 0x45, // timestamp 1_160_000_126 (low five bits = 30)
+            0, 0xff, 0xff, 0xff, 0xff, // missing timestamp
+            0x41, 0, 0, 20, 0, 1, 3, 1, 2, // local 1: record with heart rate
+            0xa3, 72, // compressed timestamp offset 3, five seconds later
+            0x42, 0x6a, // file CRC
+        ];
+        let fit = Decoder::new().decode(data.as_slice()).unwrap().unwrap();
+        let timestamps: Vec<_> = fit
+            .messages
+            .iter()
+            .flat_map(|m| &m.fields)
+            .filter(|f| f.num == Field::TIMESTAMP)
+            .map(|f| f.value.clone())
+            .collect();
+        assert_eq!(
+            timestamps,
+            [
+                Value::Uint32(1_160_000_126),
+                Value::Uint32(u32::MAX),
+                Value::Uint32(1_160_000_131)
+            ]
         );
     }
 
