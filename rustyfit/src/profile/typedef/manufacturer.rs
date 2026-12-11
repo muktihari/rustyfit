@@ -276,6 +276,8 @@ impl Manufacturer {
     pub const ROCKBROS: Manufacturer = Manufacturer(359);
     pub const PURPLE_DOG_CUSTOM: Manufacturer = Manufacturer(361);
     pub const NUA: Manufacturer = Manufacturer(362);
+    pub const TRAINER_KIT: Manufacturer = Manufacturer(363);
+    pub const YAKURU: Manufacturer = Manufacturer(364);
     pub const ACTIGRAPHCORP: Manufacturer = Manufacturer(5759);
 
     fn as_str(self) -> Option<&'static str> {
@@ -532,6 +534,8 @@ impl Manufacturer {
             359 => Some("rockbros"),
             361 => Some("purple_dog_custom"),
             362 => Some("nua"),
+            363 => Some("trainer_kit"),
+            364 => Some("yakuru"),
             5759 => Some("actigraphcorp"),
             _ => None,
         }
