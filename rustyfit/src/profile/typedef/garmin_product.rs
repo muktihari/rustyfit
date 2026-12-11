@@ -41,6 +41,8 @@ impl GarminProduct {
     /// gen3_bcm model for Bike Cadence ANT+ messaging
     pub const GEN3_BCM_SINGLE_BYTE_PRODUCT_ID: GarminProduct = GarminProduct(16);
     pub const HRM_FIT_SINGLE_BYTE_PRODUCT_ID: GarminProduct = GarminProduct(22);
+    pub const HRM_200_SINGLE_BYTE_PRODUCT_ID: GarminProduct = GarminProduct(23);
+    pub const HRM_600_SINGLE_BYTE_PRODUCT_ID: GarminProduct = GarminProduct(24);
     /// Garmin Wearable Optical Heart Rate Sensor for ANT+ HR Profile Broadcasting
     pub const OHR: GarminProduct = GarminProduct(255);
     pub const FR301_CHINA: GarminProduct = GarminProduct(473);
@@ -504,6 +506,7 @@ impl GarminProduct {
     pub const FENIX7_PRO_SOLAR_NO_WIFI: GarminProduct = GarminProduct(4595);
     pub const VENU_X1: GarminProduct = GarminProduct(4603);
     pub const HRM_200: GarminProduct = GarminProduct(4606);
+    pub const HRM_600: GarminProduct = GarminProduct(4607);
     pub const VIVOACTIVE6: GarminProduct = GarminProduct(4625);
     pub const FENIX8_PRO: GarminProduct = GarminProduct(4631);
     pub const EDGE_550: GarminProduct = GarminProduct(4633);
@@ -582,6 +585,8 @@ impl GarminProduct {
             15 => Some("gen3_bsm_single_byte_product_id"),
             16 => Some("gen3_bcm_single_byte_product_id"),
             22 => Some("hrm_fit_single_byte_product_id"),
+            23 => Some("hrm_200_single_byte_product_id"),
+            24 => Some("hrm_600_single_byte_product_id"),
             255 => Some("OHR"),
             473 => Some("fr301_china"),
             474 => Some("fr301_japan"),
@@ -1014,6 +1019,7 @@ impl GarminProduct {
             4595 => Some("fenix7_pro_solar_no_wifi"),
             4603 => Some("venu_x1"),
             4606 => Some("hrm_200"),
+            4607 => Some("hrm_600"),
             4625 => Some("vivoactive6"),
             4631 => Some("fenix8_pro"),
             4633 => Some("edge_550"),
