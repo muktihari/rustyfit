@@ -33,7 +33,7 @@ impl FitBaseType {
     pub const UINT64Z: FitBaseType = FitBaseType(144);
 
     pub const NUM_MASK: u8 = 0b00011111;
-    pub const ENDIAN_ABILITY_MASK: u8 = 0b00011111;
+    pub const ENDIAN_ABILITY_MASK: u8 = 0b10000000;
 
     const SIZES: [u8; 17] = [1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8];
 
