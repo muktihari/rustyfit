@@ -293,7 +293,7 @@ impl Decoder {
                 .extend(buf.as_chunks::<3>().0.iter().map(|b| FieldDefinition {
                     num: b[0],
                     size: b[1],
-                    base_type: FitBaseType(b[2]),
+                    base_type: FitBaseType::from_byte(b[2]),
                 }));
         }
 
