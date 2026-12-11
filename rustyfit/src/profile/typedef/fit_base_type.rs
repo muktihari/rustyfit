@@ -44,6 +44,28 @@ impl FitBaseType {
         }
         0
     }
+
+    /// Creates FitBaseType from given v masked by NUM_MASK.
+    /// If not valid, FitBaseType(v) will be returned.
+    ///
+    /// This method exists solely to accommodate older FIT files that may contains
+    /// a `FitBaseType` without endian-ability bit in their field definition.
+    ///
+    /// e.g.
+    ///   - 0x03 -> Sint16 (0x83)
+    ///   - 0x83 -> Sint16 (0x83)
+    ///
+    pub(crate) fn from_byte(v: u8) -> FitBaseType {
+        FitBaseType(
+            [
+                0, 1, 2, 131, 132, 133, 134, 7, 136, 137, 10, 139, 140, 13, 142, 143, 144,
+            ]
+            .get((v & FitBaseType::NUM_MASK) as usize)
+            .copied()
+            .unwrap_or(v),
+        )
+    }
+
     fn as_str(self) -> Option<&'static str> {
         match self.0 {
             0 => Some("enum"),
