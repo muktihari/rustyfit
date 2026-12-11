@@ -224,6 +224,8 @@ impl SubSport {
     pub const POOL_TRIATHLON: SubSport = SubSport(126);
     /// Cycling
     pub const E_BIKE_ENDURO: SubSport = SubSport(127);
+    /// Multisport
+    pub const STATION: SubSport = SubSport(147);
     pub const ALL: SubSport = SubSport(254);
 
     fn as_str(self) -> Option<&'static str> {
@@ -339,6 +341,7 @@ impl SubSport {
             125 => Some("rally"),
             126 => Some("pool_triathlon"),
             127 => Some("e_bike_enduro"),
+            147 => Some("station"),
             254 => Some("all"),
             _ => None,
         }

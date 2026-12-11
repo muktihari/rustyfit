@@ -645,6 +645,7 @@ pub const fn field_reference(mesg_num: MesgNum, field_num: u8) -> Option<FieldRe
                     SubField { name: SubName::TotalReps, base_type: FitBaseType::UINT32, profile_type: ProfileType::Uint32, units: Unit::Repetition, maps: &[
                         SubFieldMap { ref_field_num: 6 /* sub_sport */, ref_field_value: 20 /* strength_training */ },
                         SubFieldMap { ref_field_num: 5 /* sport */, ref_field_value: 62 /* hiit */ },
+                        SubFieldMap { ref_field_num: 6 /* sub_sport */, ref_field_value: 147 /* station */ },
                     ], ..SF_DEF },
                     SubField { name: SubName::TotalStrides, base_type: FitBaseType::UINT32, profile_type: ProfileType::Uint32, units: Unit::Stride, maps: &[
                         SubFieldMap { ref_field_num: 5 /* sport */, ref_field_value: 1 /* running */ },
